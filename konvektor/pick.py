@@ -441,7 +441,10 @@ def install_styles(style) -> None:
         style.configure("PickPrimary.TButton", font=("Segoe UI", 10, "bold"), padding=(18, 7), background=ACCENT, foreground="#FFFFFF")
         style.map("PickPrimary.TButton", background=[("active", ACCENT_HOVER)])
         style.configure("Sklad.TRadiobutton", font=("Segoe UI", 10), padding=(8, 4))
-        style.configure("Supplier.TCheckbutton", font=("Segoe UI", 11), padding=(2, 1))
+        style.configure("Supplier.TCheckbutton", background=BG, foreground=TEXT,
+                        font=("Segoe UI", 11), padding=(2, 1))
+        style.map("Supplier.TCheckbutton", foreground=[("disabled", MUTED)],
+                  background=[("active", BG_SOFT)])
         style.configure("Pick.Search.TEntry", fieldbackground="#FFFFFF", padding=(8, 6))
         style.configure("Pick.Tool.TButton", font=("Segoe UI", 9), padding=(4, 2))
         style.configure("Chooser.Toplevel", background=CARD)

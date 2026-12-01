@@ -352,6 +352,16 @@ class KonvertorApp(_Base):
         body = tk.Frame(self, background=BG)
         body.pack(fill="both", expand=True, padx=10, pady=(8, 8))
 
+        source_row = tk.Frame(body, background=BG)
+        source_row.pack(fill="x", pady=(0, 6))
+        self.source_btn = ttk.Button(
+            source_row, text="Склад и поставщики…", style="Compact.TButton",
+            command=self.on_choose_source,
+        )
+        self.source_btn.pack(side="left")
+        ttk.Label(source_row, text="Поставщики — из загруженной ведомости",
+                  style="Small.TLabel").pack(side="left", padx=10)
+
         self.edit_hint = ttk.Label(
             body,
             text="двойной щелчок по «Из ведомости» — изменить название",
@@ -486,10 +496,11 @@ class KonvertorApp(_Base):
         """Единое оформление: шрифты, цвета, кнопки, карточки."""
         try:
             style = ttk.Style(self)
-            install_styles(style)
             if "clam" in style.theme_names():
                 # clam позволяет задавать цвета кнопок и рамок (vista их игнорирует)
                 style.theme_use("clam")
+            # Стили ttk привязаны к текущей теме: сначала выбираем тему.
+            install_styles(style)
             style.configure(
                 ".", background=BG, foreground=TEXT, font=("Segoe UI", 10)
             )

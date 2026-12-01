@@ -1097,3 +1097,13 @@ def test_update_not_started_during_conversion(gui, monkeypatch):
     app._running = True
     app.on_update_from_file()
     assert not any(name == "askopenfilename" for name, _, _ in dialogs.calls)
+
+
+def test_supplier_button_opens_loaded_supplier_list(gui, tmp_path):
+    app, _, _ = gui
+    assert app.source_btn.cget("text") == "Склад и поставщики…"
+    app.load_vedomost(_write_vedomost(tmp_path))
+    app.on_choose_source()
+    dialog = _dialog(app)
+    assert 'ООО "ОМА"' in dialog.supplier_checks
+    assert list(dialog.supplier_checks) == sorted(dialog.supplier_checks, key=str.casefold)
