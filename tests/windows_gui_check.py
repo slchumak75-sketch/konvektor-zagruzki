@@ -24,7 +24,7 @@ try:
         assert style.lookup("Supplier.TCheckbutton", "foreground").lower() == TEXT.lower()
         assert style.lookup("Supplier.TCheckbutton", "background").lower() == BG.lower()
         dialog.supplier_checks['Альфа'].invoke()
-        assert dialog.supplier_value() == 'Альфа'
+        assert dialog.supplier_value == 'Альфа'
     finally:
         dialog.win.destroy()
     print("Windows Tk GUI, headings and supplier selection: OK")
